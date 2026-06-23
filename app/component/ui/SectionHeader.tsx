@@ -7,6 +7,7 @@ interface SectionHeaderProps {
   title: ReactNode;
   description?: string;
   align?: "center" | "left";
+  variant?: "light" | "dark";
 }
 
 export default function SectionHeader({
@@ -14,7 +15,23 @@ export default function SectionHeader({
   title,
   description,
   align = "center",
+  variant = "light",
 }: SectionHeaderProps) {
+  if (variant === "dark") {
+    const alignment =
+      align === "center"
+        ? "flow-header text-center mx-auto"
+        : "flow-header flow-header--left";
+
+    return (
+      <header className={`${alignment} mb-8`}>
+        {label ? <p className="flow-eyebrow">{label}</p> : null}
+        <h2 className="flow-title">{title}</h2>
+        {description ? <p className="flow-description">{description}</p> : null}
+      </header>
+    );
+  }
+
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
 
   return (

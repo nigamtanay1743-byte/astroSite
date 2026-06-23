@@ -1,0 +1,245 @@
+/* AI page section deck — smooth crossfade transitions */
+
+.ai-page-pt-wrap {
+  position: relative;
+  min-height: 100svh;
+}
+
+.ai-page-pt-wrap--transitioning {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.ai-page-pt {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  perspective: 1400px;
+  overflow: hidden;
+}
+
+.pt-perspective.ai-page-pt {
+  height: 100svh;
+  min-height: 100svh;
+}
+
+.ai-page-pt-panel {
+  background: transparent;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.ai-page-pt-wrap:not(.ai-page-pt-wrap--transitioning) .ai-page-pt-panel.pt-page-current {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ai-page-pt-wrap--transitioning .ai-page-pt-panel {
+  overflow: hidden !important;
+}
+
+.ai-page-pt-panel-inner {
+  min-height: 100svh;
+  padding-bottom: 5.5rem;
+}
+
+/* Panel stack */
+
+.pt-page {
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  transform-style: preserve-3d;
+  will-change: auto;
+}
+
+.ai-page-pt-wrap .pt-page {
+  overflow-x: hidden;
+}
+
+.pt-page-current {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ai-page-pt-panel--leaving {
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ai-page-pt-panel--entering {
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Forward: scroll down → next section rises, current fades up */
+
+.ai-page-pt-leave-forward {
+  animation: ai-pt-leave-forward 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-page-pt-enter-forward {
+  animation: ai-pt-enter-forward 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ai-pt-leave-forward {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, -5%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ai-pt-enter-forward {
+  from {
+    transform: translate3d(0, 8%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Back: scroll up → previous section descends, current fades down */
+
+.ai-page-pt-leave-back {
+  animation: ai-pt-leave-back 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ai-page-pt-enter-back {
+  animation: ai-pt-enter-back 0.82s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ai-pt-leave-back {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, 5%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes ai-pt-enter-back {
+  from {
+    transform: translate3d(0, -8%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.ai-page-pt-nav {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ai-page-pt-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fafafb;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ai-page-pt-nav-btn:hover:not(:disabled) {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(124, 58, 237, 0.18);
+  transform: translateY(-2px);
+}
+
+.ai-page-pt-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ai-page-pt-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ai-page-pt-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-page-pt-dot:hover {
+  background: rgba(192, 132, 252, 0.65);
+  transform: scale(1.15);
+}
+
+.ai-page-pt-dot[aria-current="true"] {
+  background: #a855f7;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.55);
+  transform: scale(1.2);
+}
+
+.ai-page-pt-hint {
+  position: fixed;
+  left: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 40;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-page-pt-leave-forward,
+  .ai-page-pt-enter-forward,
+  .ai-page-pt-leave-back,
+  .ai-page-pt-enter-back {
+    animation: none !important;
+  }
+}

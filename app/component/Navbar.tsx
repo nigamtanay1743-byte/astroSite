@@ -10,6 +10,7 @@ import {
   navServices,
   navSolutions,
 } from "@/app/content/site-pages";
+import { navAiPages } from "@/app/content/ai-pages-content";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,6 +33,8 @@ export default function Navbar() {
 
   const isActive = (href: string) => pathname === href;
 
+  const isAiPagesActive = navAiPages.some((item) => pathname === item.href);
+
   const linkClass = (href: string) =>
     `nav-link px-3 py-2 text-[13px] font-medium rounded-full transition-all duration-300 ${
       isActive(href) ? "nav-link--active" : "nav-link--idle"
@@ -44,7 +47,7 @@ export default function Navbar() {
     <>
       <header className="nav-header">
         <motion.nav
-          initial={{ y: -16, opacity: 0 }}
+          initial={{ y: -16, opacity: 1 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className={`nav-float flex items-center justify-between h-12 px-2 sm:px-3 transition-all duration-400 ${
@@ -78,22 +81,24 @@ export default function Navbar() {
                 />
               </button>
               {openDropdown === "services" ? (
-                <div className="nav-dropdown absolute top-full left-0 mt-2 w-56 py-2">
-                  <Link
-                    href="/services"
-                    className="block px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#c084fc]"
-                  >
-                    All services
-                  </Link>
-                  {navServices.map((item) => (
+                <div className="absolute top-full left-0 w-56 pt-2">
+                  <div className="nav-dropdown py-2">
                     <Link
-                      key={item.href}
-                      href={item.href}
-                      className="nav-dropdown-link block px-4 py-2 text-sm"
+                      href="/services"
+                      className="block px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#c084fc]"
                     >
-                      {item.label}
+                      All services
                     </Link>
-                  ))}
+                    {navServices.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="nav-dropdown-link block px-4 py-2 text-sm"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               ) : null}
             </div>
@@ -113,16 +118,56 @@ export default function Navbar() {
                 />
               </button>
               {openDropdown === "solutions" ? (
-                <div className="nav-dropdown absolute top-full left-0 mt-2 w-48 py-2">
-                  {navSolutions.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="nav-dropdown-link block px-4 py-2 text-sm"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                <div className="absolute top-full left-0 w-48 pt-2">
+                  <div className="nav-dropdown py-2">
+                    {navSolutions.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className="nav-dropdown-link block px-4 py-2 text-sm"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown("ai-pages")}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <button
+                type="button"
+                className={`${dropdownBtnClass} ${
+                  isAiPagesActive ? "nav-link--active" : ""
+                }`}
+              >
+                AI Pages
+                <ChevronDown
+                  size={14}
+                  className={`transition-transform duration-300 ${
+                    openDropdown === "ai-pages" ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {openDropdown === "ai-pages" ? (
+                <div className="absolute top-full left-0 w-44 pt-2">
+                  <div className="nav-dropdown py-2">
+                    {navAiPages.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`nav-dropdown-link block px-4 py-2 text-sm ${
+                          isActive(item.href) ? "text-white bg-white/6" : ""
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               ) : null}
             </div>
@@ -200,6 +245,19 @@ export default function Navbar() {
                   Solutions
                 </p>
                 {navSolutions.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="py-2 text-sm text-white/70 pl-2"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <p className="pt-2 text-[10px] font-semibold uppercase tracking-widest text-white/45">
+                  AI Pages
+                </p>
+                {navAiPages.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}

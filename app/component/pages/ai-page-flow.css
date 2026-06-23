@@ -1,0 +1,224 @@
+/* AI Page 1 — dark purple flow (matches home, no grid backgrounds) */
+
+.ai-page-flow .flow-header--left .flow-title {
+  margin-inline: 0;
+  max-width: none;
+}
+
+.ai-page-hero {
+  padding-top: clamp(4.5rem, 10vh, 6.5rem);
+  padding-bottom: clamp(2.5rem, 5vh, 3.5rem);
+}
+
+.ai-page-hero .flow-title {
+  margin-inline: 0;
+  text-align: left;
+  max-width: 48rem;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.ai-page-hero .flow-description {
+  margin-inline: 0;
+  max-width: 42rem;
+}
+
+.ai-flow-trust-line {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ai-flow-card {
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 16px 48px rgba(124, 58, 237, 0.08);
+  transition:
+    transform 0.35s var(--ease-premium),
+    box-shadow 0.35s var(--ease-premium),
+    border-color 0.35s var(--ease-premium),
+    opacity 0.35s var(--ease-premium);
+}
+
+.ai-flow-card:hover {
+  border-color: rgba(192, 132, 252, 0.25);
+  box-shadow:
+    0 24px 64px rgba(124, 58, 237, 0.16),
+    0 0 40px rgba(168, 85, 247, 0.1);
+}
+
+.ai-flow-card.is-active {
+  border-color: rgba(192, 132, 252, 0.35);
+  box-shadow:
+    0 24px 64px rgba(124, 58, 237, 0.2),
+    0 0 48px rgba(168, 85, 247, 0.14);
+  opacity: 1;
+}
+
+.ai-flow-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fafafb;
+}
+
+.ai-flow-card-text {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ai-flow-card-text--muted {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ai-flow-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a855f7;
+  margin-bottom: 0.5rem;
+}
+
+.ai-flow-label--soft {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ai-flow-step-num {
+  display: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a855f7;
+}
+
+@media (min-width: 640px) {
+  .ai-flow-step-num {
+    display: flex;
+  }
+}
+
+.ai-flow-step-rail {
+  position: absolute;
+  left: 1.25rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(168, 85, 247, 0.45) 0%,
+    rgba(124, 58, 237, 0.2) 70%,
+    transparent 100%
+  );
+}
+
+.ai-flow-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ai-flow-cards--2 > * {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 768px) {
+  .ai-flow-cards--2 > * {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 280px;
+  }
+}
+
+.ai-flow-cap-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ai-flow-cap-tab {
+  flex: 1 1 140px;
+  min-width: min(100%, 14rem);
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.78;
+}
+
+.ai-flow-cap-tab.is-active,
+.ai-flow-cap-tab:hover {
+  opacity: 1;
+}
+
+.ai-flow-detail-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ai-flow-detail-cols {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .ai-flow-detail-cols > * {
+    flex: 1;
+    padding-right: 1.5rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .ai-flow-detail-cols > *:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.ai-flow-cta-card {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.ai-flow-cta-card .flow-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-inline: auto;
+}
+
+.ai-flow-cta-card .flow-description {
+  margin-inline: auto;
+}
+
+.ai-page-flow .flow-section + .flow-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(55vw, 520px);
+  height: 100px;
+  background: radial-gradient(
+    ellipse,
+    rgba(168, 85, 247, 0.07) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ai-page-flow > .flow-section:first-child::before {
+  display: none;
+}
