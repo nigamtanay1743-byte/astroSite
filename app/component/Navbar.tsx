@@ -42,13 +42,11 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ y: -16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="nav-header"
-      >
-        <nav
+      <header className="nav-header">
+        <motion.nav
+          initial={{ y: -16, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className={`nav-float flex items-center justify-between h-12 px-2 sm:px-3 transition-all duration-400 ${
             scrolled ? "nav-float-scrolled" : ""
           }`}
@@ -149,8 +147,8 @@ export default function Navbar() {
               {mobileOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
-        </nav>
-      </motion.header>
+        </motion.nav>
+      </header>
 
       <AnimatePresence>
         {mobileOpen && (
